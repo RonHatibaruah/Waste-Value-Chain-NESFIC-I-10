@@ -689,7 +689,7 @@ const TUTORIAL_SLIDES = [
           </div>
         </div>
         <p class="text-[11px] text-slate-500 italic">
-          Built in partnership with PRIDE Cooperative Society and the Assam Innovation &amp; Startup Foundation (AISF).
+          Built for the Assam Innovation &amp; Startup Foundation (AISF), Government of Assam under Problem Statement NESFIC-I-10.
         </p>
       </div>
     `

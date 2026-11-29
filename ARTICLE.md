@@ -348,7 +348,7 @@ Following successful validation in Kamrup Metro, PRIDE WasteOS provides a bluepr
 ## 14. Official Disclaimer, Attribution & Intellectual Property Notice
 
 **Official Innovation Challenge Disclaimer:**  
-PRIDE WasteOS (AsomiCycle) is a proprietary technological architecture, telemetry framework, and working software demonstration authored and submitted by **Lead Applicant Kalyanjit Hatibaruah (Flugelsoft Labs)** in technical partnership with **PRIDE Cooperative Society Ltd.** for the *North East Seva First Innovation Challenge (NESFIC 2026)*, hosted by the Assam Innovation & Startup Foundation (AISF), Government of Assam under Problem Statement **NESFIC-I-10**. 
+PRIDE WasteOS (AsomiCycle) is a proprietary technological architecture, telemetry framework, and working software demonstration authored and submitted by **Lead Applicant Kalyanjit Hatibaruah (Flugelsoft Labs)** for the *North East Seva First Innovation Challenge (NESFIC 2026)*, hosted by the Assam Innovation & Startup Foundation (AISF), Government of Assam under Problem Statement **NESFIC-I-10**. 
 
 All telemetry datasets, edge hardware sniffer schematics, flood-adaptive dynamic vehicle routing models, and mass-balance smart tokens presented in this platform are engineering demonstration assets designed for competitive grant evaluation, pilot staging, and technical validation.
 
