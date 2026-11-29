@@ -36,15 +36,64 @@ function initMap() {
   // Guwahati center coordinates
   map = L.map('gis-map').setView([26.160, 91.735], 12);
 
-  // CartoDB Voyager Map Tiles
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  // ============================================================
+  // FREE BASE MAP LAYERS (100% Free, No API Key Required)
+  // ============================================================
+  
+  // 1. CartoDB Voyager (Default: Clean & Vibrant Vector Street Map)
+  const voyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
     subdomains: 'abcd',
     maxZoom: 19
-  }).addTo(map);
+  });
+
+  // 2. CartoDB Positron (Minimalist Clean White Theme - High Contrast for Routes)
+  const positron = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 20
+  });
+
+  // 3. ESRI World Imagery (High-Res Aerial Satellite - View Real Guwahati Terrain & Wetlands)
+  const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, GIS User Community',
+    maxZoom: 18
+  });
+
+  // 4. OpenTopoMap (Topographic Elevation Contours - Essential for Flood Modeling)
+  const topoMap = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap (CC-BY-SA)',
+    subdomains: 'abc',
+    maxZoom: 17
+  });
+
+  // 5. CartoDB Dark Matter (High-Tech Dark Command Center HUD)
+  const darkMatter = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 20
+  });
+
+  // Set Default Active Layer
+  voyager.addTo(map);
 
   // Layer group for flood hazards
   floodLayerGroup = L.layerGroup().addTo(map);
+
+  // Interactive Layer Switcher (Top Right)
+  const baseMaps = {
+    "🏙️ Voyager (Street Map)": voyager,
+    "🏢 Positron (Clean Light)": positron,
+    "🛰️ ESRI Satellite (Aerial)": esriSatellite,
+    "⛰️ OpenTopo (Elevation & Flood)": topoMap,
+    "🌙 Dark Matter (Night HUD)": darkMatter
+  };
+
+  const overlayMaps = {
+    "🌊 ASDMA Flood Inundation Zones": floodLayerGroup
+  };
+
+  L.control.layers(baseMaps, overlayMaps, { position: 'topright', collapsed: true }).addTo(map);
 
   // Add Facilities
   // 1. Boragaon Central MRF
