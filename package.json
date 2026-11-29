@@ -4,6 +4,7 @@
   "description": "Creating Real-Time Intelligence Across Assam's Waste Value Chain (NESFIC-I-10)",
   "main": "server.js",
   "scripts": {
+    "build": "echo 'PRIDE WasteOS static build ready for Cloudflare Pages'",
     "start": "node server.js",
     "dev": "node server.js"
   },

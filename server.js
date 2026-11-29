@@ -276,11 +276,25 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`=============================================================`);
-  console.log(`🚀 PRIDE WasteOS (AsomiCycle) Dev Server Running`);
-  console.log(`📍 Local URL:    http://localhost:${PORT}`);
-  console.log(`📡 SSE Telemetry: http://localhost:${PORT}/api/telemetry/stream`);
-  console.log(`📄 Problem Statement: NESFIC-I-10 (Govt. of Assam)`);
-  console.log(`=============================================================`);
+function startServer(portToTry) {
+  server.listen(portToTry, '0.0.0.0', () => {
+    console.log(`=============================================================`);
+    console.log(`🚀 PRIDE WasteOS (AsomiCycle) Dev Server Running`);
+    console.log(`📍 Local URL:    http://localhost:${portToTry}`);
+    console.log(`📡 SSE Telemetry: http://localhost:${portToTry}/api/telemetry/stream`);
+    console.log(`📄 Problem Statement: NESFIC-I-10 (Govt. of Assam)`);
+    console.log(`=============================================================`);
+  });
+}
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    const nextPort = (err.port || PORT) + 1;
+    console.warn(`⚠️ Port ${err.port || PORT} in use, trying port ${nextPort}...`);
+    startServer(nextPort);
+  } else {
+    console.error('Server error:', err);
+  }
 });
+
+startServer(PORT);
