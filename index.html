@@ -130,12 +130,14 @@
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
   <!-- TOP HEADER -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Row: Brand & Quick Action Utilities -->
       <div class="flex items-center justify-between h-16">
-        <!-- Logo / Brand -->
+        <!-- Logo / Brand Identity -->
         <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('landing-tab')">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-teal-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-teal-700/20">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-teal-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-teal-700/20 shrink-0">
             <i class="fa-solid fa-recycle"></i>
           </div>
           <div>
@@ -144,78 +146,75 @@
               <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">AsomiCycle</span>
               <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">NESFIC-I-10</span>
             </div>
-            <p class="text-xs text-slate-500">Real-Time Intelligence Across Assam's Waste Value Chain &bull; Lead Applicant: <strong class="text-slate-800">Kalyanjit Hatibaruah</strong> (Flugelsoft Labs) &bull; PRIDE Cooperative</p>
+            <p class="text-xs text-slate-500 font-medium">Assam Circular Value Chain &bull; PRIDE Cooperative</p>
           </div>
         </div>
 
-        <!-- Header Actions: Telemetry, Tutorial, Admin Login & PDF -->
-        <div class="hidden md:flex items-center space-x-2.5">
-          <div class="flex items-center space-x-2 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs">
+        <!-- Utility Action Strip -->
+        <div class="flex items-center space-x-2">
+          <!-- Live IoT Telemetry Status -->
+          <div class="hidden lg:flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">
             <span class="pulse-badge" id="sse-badge"></span>
-            <span class="text-slate-700 font-medium">IoT Scale: <strong class="text-emerald-700" id="sse-status">Online (3s)</strong></span>
+            <span>IoT Scale: <strong class="text-emerald-700" id="sse-status">Online (3s)</strong></span>
           </div>
 
           <!-- Technical Article Link -->
-          <a href="article.html" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs" title="Read Technical Architecture Article with all 16 Exhibits">
-            <i class="fa-solid fa-newspaper text-blue-700"></i>
-            <span>Architecture Article (16 Exhibits)</span>
+          <a href="article.html" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-slate-100 font-semibold text-xs flex items-center space-x-1.5 transition-all" title="Read Technical Architecture Article with all 16 Exhibits">
+            <i class="fa-solid fa-newspaper text-blue-600"></i>
+            <span class="hidden sm:inline">Whitepaper</span>
           </a>
 
-          <!-- Tutorial Button -->
-          <button onclick="openTutorialModal()" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs">
-            <i class="fa-solid fa-graduation-cap text-teal-700"></i>
-            <span>Tutorial & Guide</span>
+          <!-- Interactive Tutorial -->
+          <button onclick="openTutorialModal()" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-teal-700 hover:bg-slate-100 font-semibold text-xs flex items-center space-x-1.5 transition-all" title="Interactive 7-Step Evaluator Tutorial">
+            <i class="fa-solid fa-graduation-cap text-teal-600"></i>
+            <span class="hidden sm:inline">Tutorial</span>
           </button>
 
-          <!-- Admin Login / Console Button -->
-          <button onclick="handleAdminHeaderClick()" id="btn-admin-header" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs">
-            <i class="fa-solid fa-shield-halved text-slate-600" id="admin-icon"></i>
-            <span id="admin-header-label">Admin Login</span>
+          <!-- Admin Quick Action -->
+          <button onclick="handleAdminHeaderClick()" id="btn-admin-header" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-purple-700 hover:bg-slate-100 font-semibold text-xs flex items-center space-x-1.5 transition-all" title="Admin Governance Console (Demo credentials available)">
+            <i class="fa-solid fa-sliders text-slate-500" id="admin-icon"></i>
+            <span id="admin-header-label" class="hidden sm:inline">Admin</span>
           </button>
 
-          <!-- Proof of Work PDF Link -->
-          <a href="NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf" target="_blank" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-700 to-teal-700 hover:from-blue-800 hover:to-teal-800 text-white font-medium text-xs flex items-center space-x-1.5 shadow-sm transition-all">
-            <i class="fa-solid fa-file-pdf"></i>
+          <!-- Primary CTA: Proof of Work PDF -->
+          <a href="NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs flex items-center space-x-1.5 shadow-sm transition-all" title="Download Official Solution Evidence PDF (5.62 MB • 16 Exhibits)">
+            <i class="fa-solid fa-file-pdf text-red-300"></i>
             <span>Proof of Work PDF</span>
           </a>
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <div class="flex space-x-1 border-t border-slate-200 overflow-x-auto py-1">
-        <button onclick="switchTab('landing-tab')" id="btn-landing-tab" class="tab-btn active px-4 py-2 text-xs font-semibold rounded-lg text-blue-700 bg-blue-50 border border-blue-200 flex items-center space-x-2 whitespace-nowrap">
+      <!-- Navigation Tabs: Streamlined, Single-Line, User-Friendly -->
+      <nav class="flex space-x-1.5 border-t border-slate-200 overflow-x-auto py-1.5 scrollbar-thin" aria-label="Main Navigation">
+        <button onclick="switchTab('landing-tab')" id="btn-landing-tab" class="tab-btn active px-3.5 py-1.5 text-xs font-semibold rounded-lg text-blue-700 bg-blue-50 border border-blue-200 flex items-center space-x-1.5 whitespace-nowrap transition-all">
           <i class="fa-solid fa-house"></i>
-          <span>Overview & Landing Page</span>
+          <span>Overview</span>
         </button>
-        <button onclick="switchTab('gis-tab')" id="btn-gis-tab" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-2 whitespace-nowrap">
-          <i class="fa-solid fa-map-location-dot"></i>
-          <span>1. Live GIS Fleet & Telemetry Map</span>
+        <button onclick="switchTab('gis-tab')" id="btn-gis-tab" class="tab-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 whitespace-nowrap transition-all">
+          <i class="fa-solid fa-map-location-dot text-blue-600"></i>
+          <span>Fleet &amp; GIS Map</span>
         </button>
-        <button onclick="switchTab('weighbridge-tab')" id="btn-weighbridge-tab" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-2 whitespace-nowrap">
-          <i class="fa-solid fa-scale-balanced"></i>
-          <span>2. Smart MRF Weighbridge & AI Ingestion</span>
+        <button onclick="switchTab('weighbridge-tab')" id="btn-weighbridge-tab" class="tab-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 whitespace-nowrap transition-all">
+          <i class="fa-solid fa-scale-balanced text-teal-600"></i>
+          <span>Smart Weighbridge</span>
         </button>
-        <button onclick="switchTab('coop-tab')" id="btn-coop-tab" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-2 whitespace-nowrap">
-          <i class="fa-solid fa-hand-holding-dollar"></i>
-          <span>3. Safai Sathi Fair-Trade Ledger (DBT)</span>
+        <button onclick="switchTab('coop-tab')" id="btn-coop-tab" class="tab-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 whitespace-nowrap transition-all">
+          <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i>
+          <span>Safai Sathi Ledger</span>
         </button>
-        <button onclick="switchTab('epr-tab')" id="btn-epr-tab" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-2 whitespace-nowrap">
-          <i class="fa-solid fa-certificate"></i>
-          <span>4. ASPCB / CPCB EPR Credit Registry</span>
+        <button onclick="switchTab('epr-tab')" id="btn-epr-tab" class="tab-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 whitespace-nowrap transition-all">
+          <i class="fa-solid fa-certificate text-purple-600"></i>
+          <span>EPR Credit Registry</span>
         </button>
-        <button onclick="switchTab('proposal-tab')" id="btn-proposal-tab" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-amber-700 hover:bg-amber-50 flex items-center space-x-2 whitespace-nowrap">
-          <i class="fa-solid fa-clipboard-list"></i>
-          <span>5. Proposal Form Copy-Paste Hub (12 Sections)</span>
+        <button onclick="switchTab('proposal-tab')" id="btn-proposal-tab" class="tab-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg text-amber-800 hover:bg-amber-50 flex items-center space-x-1.5 whitespace-nowrap transition-all">
+          <i class="fa-solid fa-clipboard-list text-amber-600"></i>
+          <span>Proposal Hub</span>
         </button>
-        <button onclick="openAdminPanelOrLogin()" id="btn-admin-tab" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-purple-700 hover:bg-purple-50 flex items-center space-x-2 whitespace-nowrap">
-          <i class="fa-solid fa-sliders"></i>
-          <span>Admin Management Panel</span>
+        <button onclick="openAdminPanelOrLogin()" id="btn-admin-tab" class="tab-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg text-purple-700 hover:bg-purple-50 flex items-center space-x-1.5 whitespace-nowrap transition-all">
+          <i class="fa-solid fa-sliders text-purple-600"></i>
+          <span>Admin Console</span>
         </button>
-        <a href="article.html" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-blue-700 hover:bg-blue-50 flex items-center space-x-2 whitespace-nowrap" title="Deep-Dive Technical Whitepaper with 16 Exhibits">
-          <i class="fa-solid fa-newspaper"></i>
-          <span>Architecture Article (16 Exhibits)</span>
-        </a>
-      </div>
+      </nav>
     </div>
   </header>
 
