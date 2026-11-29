@@ -1,5 +1,7 @@
 import os
 import sys
+import glob
+from PIL import Image as PILImage
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 from reportlab.platypus import (
@@ -8,6 +10,29 @@ from reportlab.platypus import (
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
+
+def ensure_optimized_images():
+    os.makedirs('assets/optimized', exist_ok=True)
+    for f in glob.glob('assets/*.png'):
+        if '_legacy' in f:
+            continue
+        base = os.path.basename(f)
+        out_jpg = os.path.join('assets/optimized', base.replace('.png', '.jpg'))
+        # Re-create if missing or older than png
+        if not os.path.exists(out_jpg) or os.path.getmtime(out_jpg) < os.path.getmtime(f):
+            im = PILImage.open(f).convert('RGB')
+            im.save(out_jpg, 'JPEG', quality=88, optimize=True)
+
+def get_16_9_flowable(filename, width_inch=6.7):
+    ensure_optimized_images()
+    base = os.path.basename(filename)
+    jpg_path = os.path.join('assets/optimized', base.replace('.png', '.jpg'))
+    target_path = jpg_path if os.path.exists(jpg_path) else filename
+    if not os.path.exists(target_path):
+        return None
+    height_inch = width_inch * (9.0 / 16.0)
+    return Image(target_path, width=width_inch * inch, height=height_inch * inch)
+
 
 class NumberedCanvas(canvas.Canvas):
     def __init__(self, *args, **kwargs):
@@ -211,15 +236,14 @@ def build_pdf():
         body_style
     ))
     
-    if os.path.exists("assets/architecture_diagram.png"):
-        img = Image("assets/architecture_diagram.png", width=6.8*inch, height=3.95*inch)
-        story.append(img)
+    img_arch = get_16_9_flowable("assets/architecture_diagram.png", 6.8)
+    if img_arch:
+        story.append(img_arch)
         story.append(Spacer(1, 8))
-
     
-    if os.path.exists("assets/admin_rbac_architecture.png"):
+    img_rbac = get_16_9_flowable("assets/admin_rbac_architecture.png", 6.8)
+    if img_rbac:
         story.append(Paragraph("Role-Based Access Control (RBAC) & Governance Matrix:", h2_style))
-        img_rbac = Image("assets/admin_rbac_architecture.png", width=6.8*inch, height=3.1*inch)
         story.append(img_rbac)
         story.append(Spacer(1, 8))
 
@@ -229,14 +253,14 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/chain_of_custody_flow.png"):
-        img_coc = Image("assets/chain_of_custody_flow.png", width=6.8*inch, height=2.78*inch)
+    img_coc = get_16_9_flowable("assets/chain_of_custody_flow.png", 6.8)
+    if img_coc:
         story.append(img_coc)
         story.append(Spacer(1, 8))
 
-    if os.path.exists("assets/assam_statewide_roadmap.png"):
+    img_statewide = get_16_9_flowable("assets/assam_statewide_roadmap.png", 6.8)
+    if img_statewide:
         story.append(Paragraph("Assam State-Wide Hub-and-Spoke Value Chain & Logistics Network:", h2_style))
-        img_statewide = Image("assets/assam_statewide_roadmap.png", width=6.8*inch, height=3.2*inch)
         story.append(img_statewide)
         story.append(Spacer(1, 10))
 
@@ -250,14 +274,14 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/hardware_schematic.png"):
-        img_hw = Image("assets/hardware_schematic.png", width=6.8*inch, height=3.26*inch)
+    img_hw = get_16_9_flowable("assets/hardware_schematic.png", 6.8)
+    if img_hw:
         story.append(img_hw)
         story.append(Spacer(1, 8))
 
-    if os.path.exists("assets/weighbridge_hardware_cutaway.png"):
+    img_cutaway = get_16_9_flowable("assets/weighbridge_hardware_cutaway.png", 6.8)
+    if img_cutaway:
         story.append(Paragraph("Physical Scale Deck Retrofit & Opto-Isolated Hardware Harness:", h2_style))
-        img_cutaway = Image("assets/weighbridge_hardware_cutaway.png", width=6.8*inch, height=3.09*inch)
         story.append(img_cutaway)
         story.append(Spacer(1, 8))
 
@@ -291,13 +315,14 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/mobile_pwa_mockup.png"):
-        img_pwa = Image("assets/mobile_pwa_mockup.png", width=6.8*inch, height=3.54*inch)
+    img_pwa = get_16_9_flowable("assets/mobile_pwa_mockup.png", 6.8)
+    if img_pwa:
         story.append(img_pwa)
         story.append(Spacer(1, 8))
 
-    if os.path.exists("assets/wireframes_flow.png"):
-        img_flow = Image("assets/wireframes_flow.png", width=6.8*inch, height=2.4*inch)
+    img_flow = get_16_9_flowable("assets/wireframes_flow.png", 6.8)
+    if img_flow:
+        story.append(Paragraph("Responsive Multi-Device System Wireframe Flow:", h2_style))
         story.append(img_flow)
         story.append(Spacer(1, 10))
 
@@ -306,9 +331,9 @@ def build_pdf():
     # ---------------------------------------------------------
     story.append(PageBreak())
     
-    if os.path.exists("assets/dbt_financial_pipeline.png"):
+    img_dbt = get_16_9_flowable("assets/dbt_financial_pipeline.png", 6.8)
+    if img_dbt:
         story.append(Paragraph("Direct Benefit Transfer (DBT) & Automated Worker Settlement Flow:", h2_style))
-        img_dbt = Image("assets/dbt_financial_pipeline.png", width=6.8*inch, height=2.9*inch)
         story.append(img_dbt)
         story.append(Spacer(1, 8))
 
@@ -318,8 +343,8 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/flood_routing_map.png"):
-        img_flood = Image("assets/flood_routing_map.png", width=6.8*inch, height=3.74*inch)
+    img_flood = get_16_9_flowable("assets/flood_routing_map.png", 6.8)
+    if img_flood:
         story.append(img_flood)
         story.append(Spacer(1, 8))
 
@@ -329,14 +354,14 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/mass_balance_sankey.png"):
-        img_sankey = Image("assets/mass_balance_sankey.png", width=6.8*inch, height=3.1*inch)
+    img_sankey = get_16_9_flowable("assets/mass_balance_sankey.png", 6.8)
+    if img_sankey:
         story.append(img_sankey)
         story.append(Spacer(1, 8))
 
-    if os.path.exists("assets/cpcb_epr_certificate.png"):
+    img_cpcb = get_16_9_flowable("assets/cpcb_epr_certificate.png", 6.8)
+    if img_cpcb:
         story.append(Paragraph("Statutory CPCB / ASPCB EPR Recycling Certificate & Verification Token:", h2_style))
-        img_cpcb = Image("assets/cpcb_epr_certificate.png", width=6.8*inch, height=3.36*inch)
         story.append(img_cpcb)
         story.append(Spacer(1, 10))
 
@@ -345,9 +370,9 @@ def build_pdf():
     # ---------------------------------------------------------
     story.append(PageBreak())
     
-    if os.path.exists("assets/cv_conveyor_inspection.png"):
+    img_cv = get_16_9_flowable("assets/cv_conveyor_inspection.png", 6.8)
+    if img_cv:
         story.append(Paragraph("Edge Computer Vision (YOLOv8) Conveyor Purity Screening HUD:", h2_style))
-        img_cv = Image("assets/cv_conveyor_inspection.png", width=6.8*inch, height=3.1*inch)
         story.append(img_cv)
         story.append(Spacer(1, 8))
 
@@ -357,9 +382,9 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/pilot_benchmarks.png"):
-        img3 = Image("assets/pilot_benchmarks.png", width=6.8*inch, height=4.76*inch)
-        story.append(img3)
+    img_pilot = get_16_9_flowable("assets/pilot_benchmarks.png", 6.8)
+    if img_pilot:
+        story.append(img_pilot)
         story.append(Spacer(1, 10))
 
     story.append(Paragraph("Key Validated Outcomes from Pilot Testbed:", h2_style))
@@ -379,9 +404,9 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/budget_allocation.png"):
-        img4 = Image("assets/budget_allocation.png", width=5.2*inch, height=3.58*inch)
-        story.append(img4)
+    img_budget = get_16_9_flowable("assets/budget_allocation.png", 5.8)
+    if img_budget:
+        story.append(img_budget)
         story.append(Spacer(1, 8))
 
     budget_data = [
@@ -417,8 +442,8 @@ def build_pdf():
         body_style
     ))
 
-    if os.path.exists("assets/milestone_gantt_chart.png"):
-        img_gantt = Image("assets/milestone_gantt_chart.png", width=6.8*inch, height=3.24*inch)
+    img_gantt = get_16_9_flowable("assets/milestone_gantt_chart.png", 6.8)
+    if img_gantt:
         story.append(img_gantt)
         story.append(Spacer(1, 8))
 
