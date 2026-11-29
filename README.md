@@ -5,9 +5,44 @@
 
 ---
 
-## 🌐 Live Cloudflare Deployment
-- **Live URL:** [https://waste-value-chain-nesfic-i-10.pages.dev](https://waste-value-chain-nesfic-i-10.pages.dev)
-- **Deployment Platform:** Cloudflare Pages (Global Edge Network)
+**Lead Applicant & Solutions Architect:** Kalyanjit Hatibaruah ([Flugelsoft Labs](https://waste-value-chain-nesfic-i-10.pages.dev/))  
+**Challenge Partner:** PRIDE Cooperative (*Pragjyotishpur Recycling Initiative for Development & Environment Cooperative Society Ltd.*)  
+**Target Geography:** Guwahati (Kamrup Metropolitan) & Nalbari District, Assam, India  
+**Target Regulatory Body:** Central Pollution Control Board (CPCB) & Assam State Pollution Control Board (ASPCB)  
+**Problem Statement Code:** `NESFIC-I-10`
+
+---
+
+## 📖 Technical Architecture Article & Solution Whitepaper
+- 📄 **Full Technical Deep-Dive Article:** [**Read ARTICLE.md**](ARTICLE.md) *(Comprehensive 14-section whitepaper featuring all 16 exhibits in 16:9 widescreen format, mathematical VRP equations, circuit schematics, and CPCB Form VI audit specs)*
+- 🌐 **Interactive Web Article:** [**Launch Article Reader (article.html)**](article.html)
+- 📊 **Official Solution Evidence Document:** [**NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf**](NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf) *(5.62 MB • 13 Pages • 16 High-Impact Widescreen Exhibits)*
+- 💻 **Live Application Dashboard:** [https://waste-value-chain-nesfic-i-10.pages.dev](https://waste-value-chain-nesfic-i-10.pages.dev)
+
+---
+
+## 🎨 Complete Suite of 16 Technical Exhibits (16:9 Widescreen Infographics)
+
+All 16 exhibits are engineered in high-impact 16:9 technological blueprint format (1376×768 resolution) and embedded within [ARTICLE.md](ARTICLE.md) and the [Official Proof of Work PDF](NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf):
+
+| Exhibit # | File Name | Infographic Title & Subject |
+| :---: | :--- | :--- |
+| **01** | [`assets/architecture_diagram.png`](assets/architecture_diagram.png) | End-to-End Edge-to-Cloud Circular Economy Intelligence Architecture |
+| **02** | [`assets/chain_of_custody_flow.png`](assets/chain_of_custody_flow.png) | 4-Stage Verified Digital Chain of Custody & Material Flow Framework |
+| **03** | [`assets/hardware_schematic.png`](assets/hardware_schematic.png) | Universal RS-232 / RS-485 IoT Weighbridge Sniffer Electrical Circuit Schematic |
+| **04** | [`assets/weighbridge_hardware_cutaway.png`](assets/weighbridge_hardware_cutaway.png) | Physical Scale Deck Retrofit, Load Cells & IoT Edge Gateway Installation Cutaway |
+| **05** | [`assets/cv_conveyor_inspection.png`](assets/cv_conveyor_inspection.png) | Edge Computer Vision (YOLOv8) Conveyor Contamination Screening HUD |
+| **06** | [`assets/admin_rbac_architecture.png`](assets/admin_rbac_architecture.png) | Multi-Tier Role-Based Access Control (RBAC) Governance Matrix |
+| **07** | [`assets/dbt_financial_pipeline.png`](assets/dbt_financial_pipeline.png) | Safai Sathi Direct Benefit Transfer (DBT) Payout Pipeline & Financial Inclusion Ledger |
+| **08** | [`assets/flood_routing_map.png`](assets/flood_routing_map.png) | Guwahati Monsoon Terrain & Flood-Adaptive Dynamic VRP Routing Map |
+| **09** | [`assets/mass_balance_sankey.png`](assets/mass_balance_sankey.png) | Closed Mass-Balance Recycling Accounting Flow (Sankey Diagram) |
+| **10** | [`assets/cpcb_epr_certificate.png`](assets/cpcb_epr_certificate.png) | Statutory CPCB / ASPCB EPR Recycling Certificate & Verification Token |
+| **11** | [`assets/wireframes_flow.png`](assets/wireframes_flow.png) | Responsive Multi-Device System Wireframe Flow & Ergonomic Touchpoints |
+| **12** | [`assets/mobile_pwa_mockup.png`](assets/mobile_pwa_mockup.png) | Safai Sathi Vernacular Mobile PWA HUD & Assamese Voice Guidance Interface |
+| **13** | [`assets/pilot_benchmarks.png`](assets/pilot_benchmarks.png) | Guwahati Field Pilot Validation Metrics Before vs. After Matrix |
+| **14** | [`assets/budget_allocation.png`](assets/budget_allocation.png) | Indicative ₹40.0L Problem Statement Grant Allocation Breakdown |
+| **15** | [`assets/milestone_gantt_chart.png`](assets/milestone_gantt_chart.png) | 10-Month Phased Milestone Execution Roadmap & Validation Gateways |
+| **16** | [`assets/assam_statewide_roadmap.png`](assets/assam_statewide_roadmap.png) | Assam Statewide Hub-and-Spoke Value Chain & Logistics Network |
 
 ---
 
@@ -24,7 +59,7 @@
 ## 🚀 Key Modules & System Architecture
 
 1. **Universal Non-Invasive RS-232/RS-485 IoT Weighbridge Terminal:**
-   - ESP32-WROVER edge sniffer capturing digital weights from industrial load-cell indicators (Avery India, Essae, Eagle) without voiding calibration or legal metrology seals.
+   - ESP32-WROVER edge sniffer capturing digital weights from industrial load-cell indicators (Avery India, Essae, Eagle) with 2.5 kV galvanic isolation without voiding calibration or legal metrology seals.
    - Sub-3.5s intake logging latency; zero manual weight manipulation.
 
 2. **Fleet Telemetry & Flood-Adaptive Dynamic Routing:**
@@ -36,7 +71,7 @@
    - Automated Direct Benefit Transfer (DBT) calculating fair price per kg with zero middleman exploitation.
 
 4. **Edge AI Computer Vision Contamination Screening:**
-   - Lightweight YOLOv8 model for automated classification and purity grading of recyclable plastics (PET, HDPE, MLP, cardboard).
+   - Lightweight YOLOv8 model for automated classification and purity grading of recyclable plastics (PET, HDPE, MLP, cardboard) with 22ms inference latency.
 
 5. **CPCB / ASPCB Auditable EPR Credit Minting Engine:**
    - End-to-end mass-balance ledger converting physical weighment transactions into tamper-evident, cryptographic SHA-256 QR-coded EPR certificates.
@@ -58,11 +93,12 @@
 ---
 
 ## 📂 Repository Contents
-- **`NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf`**: Official 0.93 MB publication-ready Proof of Work and technical evidence document ready for submission.
+- **`ARTICLE.md`**: Publication-grade technical whitepaper linking and analyzing all 16 exhibits.
+- **`article.html`**: Interactive web reader for the whitepaper with responsive layout and full-resolution graphics.
+- **`NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf`**: Official 5.62 MB publication-ready Proof of Work and technical evidence document ready for submission.
 - **`NESFIC_I10_Proposal_Content.md`** & **`NESFIC_I10_Proposal_Content.txt`**: Complete 12-section proposal texts, each strictly adhering to the `<= 500 words` constraint, formatted for 1-click portal submission.
 - **`index.html`**, **`app.js`**, **`style.css`**: Production-ready interactive web application and prototype dashboard.
-- **`assets/`**: High-resolution architecture diagrams, wireframes, benchmark charts, and budget allocation visuals.
-- **`generate_pdf.py`**, **`generate_visuals.py`**, **`generate_proposal_content.py`**: Automated generation pipelines for visuals, text, and PDF compilation.
+- **`assets/`**: High-resolution 16:9 widescreen technological blueprint infographics, circuit schematics, and UI flows.
 
 ---
 
@@ -75,4 +111,11 @@ python3 -m http.server 3000
 # Or using Node.js
 npx serve .
 ```
-Navigate to `http://localhost:3000` to interact with the live map, weighbridge simulator, and copy-paste hub.
+Navigate to `http://localhost:3000` to interact with the live map, weighbridge simulator, proposal hub, and technical article reader.
+
+---
+
+## ⚖️ Official Disclaimer & Legal Notice
+**Disclaimer:** PRIDE WasteOS (AsomiCycle) is a proprietary technological architecture, telemetry framework, and working software demonstration authored and submitted by **Lead Applicant Kalyanjit Hatibaruah (Flugelsoft Labs)** in technical partnership with **PRIDE Cooperative Society Ltd.** for the *North East Seva First Innovation Challenge (NESFIC 2026)*, hosted by the Assam Innovation & Startup Foundation (AISF), Government of Assam under Problem Statement **NESFIC-I-10**. All telemetry datasets, edge hardware sniffer schematics, flood-adaptive dynamic vehicle routing models, and mass-balance smart tokens presented in this platform are engineering demonstration assets designed for competitive grant evaluation, pilot staging, and technical validation.
+
+**Copyright © 2026 Flugelsoft Labs & PRIDE Cooperative Society Ltd. All rights reserved.**

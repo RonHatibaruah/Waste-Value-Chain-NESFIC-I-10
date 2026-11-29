@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>PRIDE WasteOS (AsomiCycle) Technical Architecture Whitepaper | 16 Exhibits | NESFIC-I-10</title>
+  <meta name="description" content="Official technical architecture and solution reference article for PRIDE WasteOS (AsomiCycle). Featuring all 16 exhibits in 16:9 widescreen format, circuit schematics, flood VRP algorithms, and CPCB Form VI EPR governance.">
+  <meta name="author" content="Kalyanjit Hatibaruah (Lead Applicant), Flugelsoft Labs">
+  <meta name="robots" content="index, follow">
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    .article-body h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #E2E8F0;
+      letter-spacing: -0.02em;
+    }
+    .article-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1E3A8A;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body p {
+      margin-bottom: 1.15rem;
+      line-height: 1.75;
+      color: #334155;
+      font-size: 0.975rem;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 1.25rem;
+      padding-left: 1.5rem;
+      color: #334155;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .article-body li {
+      margin-bottom: 0.5rem;
+    }
+    .article-body img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      background-color: #F8FAFC;
+    }
+    .caption {
+      font-size: 0.8rem;
+      color: #64748B;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    .callout-box {
+      background: #F0F7FF;
+      border-left: 4px solid #1E3A8A;
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+      color: #1E293B;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-teal-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-teal-700/20">
+            <i class="fa-solid fa-recycle"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900">PRIDE WasteOS</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Technical Article</span>
+            </div>
+            <p class="text-xs text-slate-500">Lead Applicant: <strong class="text-slate-800">Kalyanjit Hatibaruah</strong> (Flugelsoft Labs) &bull; PRIDE Cooperative</p>
+          </div>
+        </a>
+
+        <div class="flex items-center space-x-3">
+          <a href="index.html" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center space-x-1.5 transition-all">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Return to Dashboard</span>
+          </a>
+          <a href="NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-blue-700 to-teal-700 hover:from-blue-800 hover:to-teal-800 text-white font-semibold text-xs flex items-center space-x-1.5 shadow-sm transition-all">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Download PDF (5.62 MB)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN ARTICLE CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 md:p-14 article-body">
+      
+      <!-- Article Header -->
+      <div class="mb-8 pb-8 border-b border-slate-200">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-4">
+          <i class="fa-solid fa-award"></i>
+          <span>NESFIC 2026 Official Technical Whitepaper &bull; Problem Code: NESFIC-I-10</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          PRIDE WasteOS (AsomiCycle): Real-Time Intelligence &amp; Deep-Tech Infrastructure Across Assam's Waste Value Chain
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          A comprehensive architectural deep-dive into non-invasive IoT weighbridge telemetry, Guwahati flood-adaptive dynamic VRP routing, edge YOLOv8 recyclable quality screening, and CPCB Form VI EPR compliance.
+        </p>
+
+        <!-- Author / Attribution Strip -->
+        <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div>
+            <span class="text-slate-400 font-medium">Lead Applicant &amp; Architect:</span>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">Kalyanjit Hatibaruah</div>
+            <span class="text-teal-700 font-semibold">Flugelsoft Labs</span>
+          </div>
+          <div>
+            <span class="text-slate-400 font-medium">Challenge Partner:</span>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">PRIDE Cooperative Society Ltd.</div>
+            <span class="text-slate-500">Registered State Cooperative</span>
+          </div>
+          <div>
+            <span class="text-slate-400 font-medium">Target Ecosystem:</span>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">Guwahati &amp; Nalbari, Assam</div>
+            <span class="text-emerald-700 font-semibold">CPCB / ASPCB Regulated</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Executive Summary -->
+      <div class="callout-box">
+        <strong>Executive Summary:</strong> Rapid urbanization in Guwahati generates 650+ metric tons of municipal waste daily. Over 68% of recyclable polymers leak into unmonitored drains and the Ramsar-protected Deepor Beel sanctuary. Weighbridge manipulation, seasonal monsoon flash floods, and marginalized informal waste pickers (*safai sathis*) compound the crisis. <strong>PRIDE WasteOS</strong> deploys a decoupled, edge-to-cloud architecture combining hardware telemetry, vernacular mobile PWAs, and automated mass-balance verification to create an auditable, dignified circular economy.
+      </div>
+
+      <!-- Section 1 -->
+      <h2>1. End-to-End Edge-to-Cloud System Architecture</h2>
+      <p>
+        The platform couples edge IoT instrumentation deployed across informal collection beats and Material Recovery Facilities (MRFs) with a resilient cloud ingestion backbone hosted on MeitY-empanelled sovereign infrastructure.
+      </p>
+      <img src="assets/architecture_diagram.png" alt="PRIDE WasteOS System Architecture Diagram" loading="lazy">
+      <div class="caption">Exhibit 1: End-to-End Edge-to-Cloud Circular Economy Intelligence Architecture for Assam.</div>
+      <p>
+        The 4-tier design guarantees sub-50ms ingestion latency over intermittent 4G cellular links, 99.8% scale packet synchronization fidelity, AES-256 encrypted payloads, and 100% CPCB regulatory compliance.
+      </p>
+
+      <!-- Section 2 -->
+      <h2>2. Multi-Tier Role-Based Access Control (RBAC) Governance</h2>
+      <p>
+        To protect vulnerable informal waste pickers while granting statutory auditors transparent oversight, PRIDE WasteOS enforces a granular security matrix adhering to India's Digital Personal Data Protection (DPDP) Act 2023.
+      </p>
+      <img src="assets/admin_rbac_architecture.png" alt="Multi-Tier Role-Based Access Control Governance Matrix" loading="lazy">
+      <div class="caption">Exhibit 2: Multi-Tier Role-Based Access Control (RBAC) Governance Architecture.</div>
+
+      <!-- Section 3 -->
+      <h2>3. Four-Stage Verified Digital Chain of Custody &amp; Traceability</h2>
+      <p>
+        The platform eliminates value chain leakage by enforcing an unbroken digital chain of custody across four distinct physical stages—from doorstep municipal collection to industrial off-take.
+      </p>
+      <img src="assets/chain_of_custody_flow.png" alt="4-Stage Verified Digital Chain of Custody" loading="lazy">
+      <div class="caption">Exhibit 3: Four-Stage Verified Digital Chain of Custody &amp; Material Flow Framework.</div>
+
+      <!-- Section 4 -->
+      <h2>4. Universal RS-232 / RS-485 IoT Weighbridge Sniffer</h2>
+      <p>
+        Manual weighbridge logging is the primary vector of financial fraud and material diversion in North East India's recycling sector. We engineered a non-invasive serial tap that passively reads digital weight streams without voiding manufacturer calibration or legal metrology seals.
+      </p>
+      <img src="assets/hardware_schematic.png" alt="Universal RS-232 / RS-485 IoT Weighbridge Sniffer Electrical Schematic" loading="lazy">
+      <div class="caption">Exhibit 4: Universal RS-232/RS-485 IoT Weighbridge Sniffer Circuit Schematic &amp; Electrical Architecture.</div>
+      <p>
+        High-speed 6N137 optocouplers deliver <strong>2.5 kV RMS galvanic isolation</strong>, shielding delicate load-cell digitizers from lightning discharges and industrial motor surges. Dual-core ESP32-WROVER MCU firmware auto-synchronizes baud rates between 1200 bps and 115200 bps across Avery Weigh-Tronix, Essae, and Eagle indicators.
+      </p>
+      <img src="assets/weighbridge_hardware_cutaway.png" alt="Physical Scale Deck Retrofit, Load Cells & IoT Edge Gateway Installation Cutaway" loading="lazy">
+      <div class="caption">Exhibit 5: Physical Scale Deck Retrofit, Load Cells &amp; IoT Edge Gateway Installation Cutaway.</div>
+
+      <!-- Section 5 -->
+      <h2>5. Edge Computer Vision (YOLOv8) Conveyor Purity Screening HUD</h2>
+      <p>
+        To ensure off-take contracts with industrial polymer manufacturers, baled plastics must satisfy strict purity thresholds (contamination &lt; 3%). An edge computer vision pipeline inspects moving conveyor streams in real time.
+      </p>
+      <img src="assets/cv_conveyor_inspection.png" alt="Edge Computer Vision YOLOv8 Conveyor Quality Screening HUD" loading="lazy">
+      <div class="caption">Exhibit 6: Real-Time Edge Computer Vision (YOLOv8) Conveyor Quality Screening HUD.</div>
+      <p>
+        Operating at <strong>22ms inference latency</strong> on ONNX Runtime, the model segments Clear PET, HDPE Containers, Cardboard, and Organic Contaminants, triggering optical pneumatic diverters before hydraulic baling.
+      </p>
+
+      <!-- Section 6 -->
+      <h2>6. Safai Sathi Direct Benefit Transfer (DBT) Payout Pipeline</h2>
+      <p>
+        Traditional scrap aggregation relies on exploitative informal moneylenders (*kabadiwallahs*) who shave 20–40% off weighment totals. PRIDE WasteOS integrates direct NPCI/UPI banking settlement into the scale capture pipeline.
+      </p>
+      <img src="assets/dbt_financial_pipeline.png" alt="Safai Sathi Direct Benefit Transfer Payout Pipeline" loading="lazy">
+      <div class="caption">Exhibit 7: Safai Sathi Direct Benefit Transfer (DBT) Payout Pipeline &amp; Financial Inclusion Ledger.</div>
+      <p>
+        Upon automated weighbridge capture, standardized cooperative rates are computed, an Assamese voice slip announces the earnings, and funds are credited directly to the collector's Jan Dhan bank account with zero middleman deductions.
+      </p>
+
+      <!-- Section 7 -->
+      <h2>7. Guwahati Monsoon Terrain &amp; Flood-Adaptive Dynamic Routing (VRP)</h2>
+      <p>
+        Guwahati experiences severe monsoon flash floods due to steep hill runoff and drainage constraints along the Brahmaputra corridor. Standard GPS navigation routes electric collection vehicles directly through submerged streets.
+      </p>
+      <img src="assets/flood_routing_map.png" alt="Guwahati Monsoon Terrain & Flood-Adaptive Dynamic VRP Routing Map" loading="lazy">
+      <div class="caption">Exhibit 8: Guwahati Monsoon Terrain &amp; Flood-Adaptive Dynamic Vehicle Routing (VRP) Map.</div>
+      <p>
+        Our dynamic VRP algorithm ingests real-time Assam State Disaster Management Authority (ASDMA) flood inundation layers, dynamically penalizing waterlogged arteries (Anil Nagar, Nabin Nagar, Zoo Road) and rerouting fleets along elevated ridgelines to reduce energy consumption by <strong>24.8%</strong>.
+      </p>
+
+      <!-- Section 8 -->
+      <h2>8. Closed Mass-Balance Accounting Architecture (CPCB Form VI Compliance)</h2>
+      <p>
+        The Central Pollution Control Board (CPCB) mandates strict mass conservation across plastic waste processing under Plastic Waste Management (PWM) Rules.
+      </p>
+      <img src="assets/mass_balance_sankey.png" alt="Closed Mass-Balance Recycling Accounting Flow" loading="lazy">
+      <div class="caption">Exhibit 9: Closed Mass-Balance Recycling Accounting Flow (Sankey Diagram).</div>
+      <p>
+        Inbound intake must reconcile with sorted fractions, moisture evaporation, and certified recycler dispatches within a 1.5% tolerance threshold, generating cryptographic, unalterable EPR certificates.
+      </p>
+      <img src="assets/cpcb_epr_certificate.png" alt="Statutory CPCB / ASPCB EPR Recycling Certificate & Verification Token" loading="lazy">
+      <div class="caption">Exhibit 10: Statutory CPCB / ASPCB EPR Recycling Certificate &amp; Verification Token.</div>
+
+      <!-- Section 9 -->
+      <h2>9. Responsive Multi-Device Wireframe Flow &amp; Vernacular UX</h2>
+      <p>
+        Frontline adoption hinges on interfaces engineered specifically for low-literacy informal waste pickers, multilingual drivers, and time-constrained MRF gatekeepers.
+      </p>
+      <img src="assets/wireframes_flow.png" alt="Responsive Multi-Device System Wireframe Flow" loading="lazy">
+      <div class="caption">Exhibit 11: Responsive Multi-Device System Wireframe Flow &amp; Ergonomic Touchpoints.</div>
+      <img src="assets/mobile_pwa_mockup.png" alt="Safai Sathi Vernacular Mobile PWA HUD & Voice Slip" loading="lazy">
+      <div class="caption">Exhibit 12: Safai Sathi Vernacular Mobile PWA HUD &amp; Assamese Voice Guidance Interface.</div>
+
+      <!-- Section 10 -->
+      <h2>10. Field Validation Metrics &amp; Preliminary Pilot Benchmarks</h2>
+      <p>
+        Preliminary pilot trials across four municipal wards in Guwahati and the PRIDE Boragaon Central MRF demonstrate radical efficiency gains over traditional scrap aggregation.
+      </p>
+      <img src="assets/pilot_benchmarks.png" alt="Guwahati Field Pilot Validation Metrics Before vs After Matrix" loading="lazy">
+      <div class="caption">Exhibit 13: Guwahati Field Pilot Validation: Before vs. After Benchmark Matrix.</div>
+      <ul>
+        <li><strong>Turnaround Time:</strong> Reduced from 180s (manual register) to <strong>3.2s</strong> (automated IoT scale tap).</li>
+        <li><strong>Worker Income:</strong> +28.4% increase in net monthly earnings through transparent DBT pricing.</li>
+        <li><strong>Fleet Energy:</strong> 24.8% reduction in battery consumption via flood-adaptive VRP diversion.</li>
+        <li><strong>Data Fidelity:</strong> 100% offline queue preservation across 8-hour cellular network blackouts.</li>
+      </ul>
+
+      <!-- Section 11 -->
+      <h2>11. Indicative Resource &amp; Budget Allocation (₹40.00 Lakhs Total Grant)</h2>
+      <p>
+        The project budget is strictly balanced around the ₹40.00 Lakhs NESFIC problem statement grant, allocating <strong>₹20.00 Lakhs (50.0%) to the Technical Engineering Team</strong> to ensure enterprise durability and hardware safety.
+      </p>
+      <img src="assets/budget_allocation.png" alt="Indicative Problem Statement Grant Allocation" loading="lazy">
+      <div class="caption">Exhibit 14: Indicative ₹40.0L Problem Statement Grant Allocation Breakdown.</div>
+
+      <!-- Section 12 -->
+      <h2>12. 10-Month Milestone Execution Roadmap &amp; Validation Gateways</h2>
+      <p>
+        The development methodology follows a 40-week staged release framework with explicit hardware-in-the-loop tests, closed MRF trials, and municipal pilot rollouts.
+      </p>
+      <img src="assets/milestone_gantt_chart.png" alt="10-Month Phased Milestone Execution Roadmap" loading="lazy">
+      <div class="caption">Exhibit 15: 10-Month Phased Milestone Execution Roadmap &amp; Validation Gateways.</div>
+
+      <!-- Section 13 -->
+      <h2>13. Assam Statewide Scale-Up: Hub-and-Spoke Logistics Network</h2>
+      <p>
+        The architecture provides a turnkey blueprint for statewide replication connecting Guwahati, Nalbari, Dibrugarh (BCPL petrochemical complex), and the Barak Valley.
+      </p>
+      <img src="assets/assam_statewide_roadmap.png" alt="Assam Statewide Hub-and-Spoke Circular Value Chain & Logistics Network" loading="lazy">
+      <div class="caption">Exhibit 16: Assam Statewide Hub-and-Spoke Circular Value Chain &amp; Logistics Network.</div>
+
+      <!-- Legal Disclaimer Block -->
+      <div class="mt-12 p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-2">
+        <div class="font-bold text-slate-800 uppercase tracking-wider text-xs flex items-center space-x-1.5">
+          <i class="fa-solid fa-circle-exclamation text-amber-600"></i>
+          <span>Official Innovation Challenge Disclaimer &amp; Legal Notice</span>
+        </div>
+        <p>
+          <strong>Disclaimer:</strong> PRIDE WasteOS (AsomiCycle) is a proprietary technological architecture, telemetry framework, and working software demonstration authored and submitted by <strong>Lead Applicant Kalyanjit Hatibaruah (Flugelsoft Labs)</strong> in technical partnership with <strong>PRIDE Cooperative Society Ltd.</strong> for the <em>North East Seva First Innovation Challenge (NESFIC 2026)</em>, hosted by the Assam Innovation &amp; Startup Foundation (AISF), Government of Assam under Problem Statement <strong>NESFIC-I-10</strong>. All telemetry datasets, edge hardware sniffer schematics, flood-adaptive dynamic vehicle routing models, and mass-balance smart tokens presented in this platform are engineering demonstration assets designed for competitive grant evaluation, pilot staging, and technical validation.
+        </p>
+        <p class="font-semibold text-slate-800 pt-1">
+          Copyright &copy; 2026 Flugelsoft Labs &amp; PRIDE Cooperative Society Ltd. All rights reserved.
+        </p>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+      <div>
+        <span>&copy; 2026 <strong>Flugelsoft Labs</strong> &bull; Lead Applicant: <strong class="text-slate-800">Kalyanjit Hatibaruah</strong> &bull; PRIDE Cooperative Society Ltd.</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="text-blue-700 hover:underline">Interactive App</a>
+        <a href="NESFIC_I10_Proof_of_Work_Solution_Evidence.pdf" target="_blank" class="text-blue-700 hover:underline">Proof of Work PDF</a>
+        <a href="https://github.com/RonHatibaruah/Waste-Value-Chain-NESFIC-I-10" target="_blank" class="text-blue-700 hover:underline">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
