@@ -66,7 +66,7 @@ class NumberedCanvas(canvas.Canvas):
             
             # Running Footer
             self.line(54, 42, 8.5 * 72 - 54, 42)
-            self.drawString(54, 30, "Confidential - Submitted for NESFIC 2026 Innovation Challenge (Govt. of Assam)")
+            self.drawString(54, 30, "NESFIC 2026 | Lead Applicant: Kalyanjit Hatibaruah | © 2026 Flugelsoft Labs & PRIDE Cooperative")
             page_text = f"Page {self._pageNumber} of {page_count}"
             self.drawRightString(8.5 * 72 - 54, 30, page_text)
             
@@ -194,13 +194,13 @@ def build_pdf():
     
     meta_data = [
         [Paragraph("<b>Problem Statement Code:</b>", table_cell_style), Paragraph("NESFIC-I-10", table_cell_style),
-         Paragraph("<b>Challenge Partner:</b>", table_cell_style), Paragraph("PRIDE Cooperative & Govt. of Assam", table_cell_style)],
+         Paragraph("<b>Lead Applicant:</b>", table_cell_style), Paragraph("Kalyanjit Hatibaruah (Flugelsoft Labs)", table_cell_style)],
         [Paragraph("<b>Target Domain:</b>", table_cell_style), Paragraph("Circular Economy & Telemetry", table_cell_style),
-         Paragraph("<b>Target Location:</b>", table_cell_style), Paragraph("Kamrup Metro (Guwahati) & Nalbari", table_cell_style)],
+         Paragraph("<b>Challenge Partner:</b>", table_cell_style), Paragraph("PRIDE Cooperative Society Ltd.", table_cell_style)],
+        [Paragraph("<b>Target Geography:</b>", table_cell_style), Paragraph("Kamrup Metro (Guwahati) & Nalbari", table_cell_style),
+         Paragraph("<b>Document Type:</b>", table_cell_style), Paragraph("Proof of Work & Solution Evidence", table_cell_style)],
         [Paragraph("<b>Total Grant Allocation:</b>", table_cell_style), Paragraph("₹40.00 Lakhs (Deep-Tech)", table_cell_style),
          Paragraph("<b>Technical Engineering Team:</b>", table_cell_style), Paragraph("₹20.00 Lakhs (50.0%)", table_cell_style)],
-        [Paragraph("<b>Document Type:</b>", table_cell_style), Paragraph("Proof of Work & Solution Evidence", table_cell_style),
-         Paragraph("<b>Live Prototype URL:</b>", table_cell_style), Paragraph("https://waste-value-chain-nesfic-i-10.pages.dev", table_cell_style)],
     ]
     meta_table = Table(meta_data, colWidths=[120, 130, 120, 134])
     meta_table.setStyle(TableStyle([
@@ -485,6 +485,20 @@ def build_pdf():
         ('BOTTOMPADDING', (0,0), (-1,-1), 3),
     ]))
     story.append(risk_table)
+    story.append(Spacer(1, 14))
+
+    # Official Disclaimer & Legal Attribution Block
+    disclaimer_text = "<b>Official Disclaimer & Legal Attribution:</b> This Proof of Work and Solution Evidence document represents proprietary intellectual work authored and submitted by <b>Lead Applicant Kalyanjit Hatibaruah (Flugelsoft Labs)</b> in collaboration with <b>PRIDE Cooperative Society Ltd.</b> for the <i>North East Seva First Innovation Challenge (NESFIC 2026)</i>, under the aegis of the Assam Innovation & Startup Foundation (AISF), Government of Assam. Telemetry feeds, edge sensor schematics, flood-adaptive VRP routing models, and CPCB Form VI EPR credit balances are technical demonstration assets prepared for official grant evaluation.<br/><br/><b>Copyright © 2026 Flugelsoft Labs & PRIDE Cooperative Society Ltd. All rights reserved.</b>"
+    disclaimer_table = Table([[Paragraph(disclaimer_text, callout_style)]], colWidths=[504])
+    disclaimer_table.setStyle(TableStyle([
+        ('BACKGROUND', (0,0), (-1,-1), colors.HexColor("#F8FAFC")),
+        ('BOX', (0,0), (-1,-1), 1, colors.HexColor("#CBD5E1")),
+        ('TOPPADDING', (0,0), (-1,-1), 8),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 8),
+        ('LEFTPADDING', (0,0), (-1,-1), 10),
+        ('RIGHTPADDING', (0,0), (-1,-1), 10),
+    ]))
+    story.append(disclaimer_table)
 
     # Build document
     doc.build(story, canvasmaker=NumberedCanvas)

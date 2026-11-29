@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="50%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <!-- Background Rounded Rect -->
+  <rect width="64" height="64" rx="16" fill="url(#grad)"/>
+  <!-- Circular Economy / Recycling Icon -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <!-- Top Arrow Curve -->
+    <path d="M 23 16 L 38 16 C 47 16 52 23 48 31"/>
+    <polyline points="33,11 38,16 33,21" fill="none"/>
+    <!-- Bottom Right Arrow Curve -->
+    <path d="M 47 36 L 40 48 C 34 54 26 53 20 45"/>
+    <polyline points="47,43 40,48 44,53" fill="none"/>
+    <!-- Left Up Arrow Curve -->
+    <path d="M 18 40 L 15 28 C 13 20 20 15 28 17"/>
+    <polyline points="14,35 15,28 22,29" fill="none"/>
+    <!-- Center Tech IoT Node -->
+    <circle cx="32" cy="32" r="4" fill="#34D399" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+</svg>
